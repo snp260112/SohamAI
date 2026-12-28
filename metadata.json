@@ -1,0 +1,6 @@
+{
+  "name": "SohamAI",
+  "description": "Multi-industry AI chatbot platform with dedicated workspaces, organization isolation, knowledge base retrieval, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

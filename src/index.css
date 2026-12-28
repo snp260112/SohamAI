@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #f5f7fb;
+  --bg-secondary: #edf1f8;
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --text-primary: #0b1426;
+  --text-secondary: #42526e;
+  --text-muted: #5c6b82;
+  --accent-blue: #2563eb;
+  --accent-blue-hover: #1d4ed8;
+  --accent-cyan: #0891b2;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+}
+
+.dark {
+  --bg-canvas: #080e1d;
+  --bg-secondary: #101a30;
+  --bg-card: #111d34;
+  --bg-elevated: #162440;
+  --border-subtle: rgba(148, 179, 232, 0.14);
+  --border-strong: rgba(148, 179, 232, 0.24);
+  --text-primary: #eaf0ff;
+  --text-secondary: #9fb0cc;
+  --text-muted: #7f92b2;
+  --accent-blue: #3b82f6;
+  --accent-blue-hover: #2563eb;
+  --accent-cyan: #22d3ee;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  letter-spacing: 0.005em;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background: color-mix(in srgb, var(--bg-card) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.surface-subtle {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.compact-mode .compact-pad {
+  padding: 0.75rem 1rem;
+}
+
+.compact-mode .compact-gap {
+  gap: 0.75rem;
+}
+
+.compact-mode .compact-text {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* Custom refined scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-muted) 35%, transparent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-muted) 55%, transparent);
+}
+
+@keyframes sohamai-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sohamai-glow-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+@keyframes sohamai-bar-fill {
+  0% {
+    width: 8%;
+    transform: translateX(0);
+  }
+  65% {
+    width: 78%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.sohamai-fade-up {
+  animation: sohamai-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sohamai-glow-pulse {
+  animation: sohamai-glow-pulse 2.6s ease-in-out infinite;
+}
+
+.sohamai-startup-bar {
+  animation: sohamai-bar-fill 1.45s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes sohamai-wave {
+  0%, 100% {
+    transform: scaleY(0.28);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.sohamai-wave-bar {
+  width: 3px;
+  height: 16px;
+  border-radius: 9999px;
+  transform-origin: center;
+  animation: sohamai-wave 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
